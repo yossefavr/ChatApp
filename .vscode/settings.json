@@ -2,7 +2,7 @@
     "java.project.sourcePaths": ["src"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "C:/javaEE/apache-tomcat-10.1.63/lib/websocket-api.jar",
-        "C:/javaEE/apache-tomcat-10.1.63/lib/websocket-client-api.jar"
+        "C:/javaEE/apache-tomcat-10.1.44/lib/websocket-api.jar",
+        "C:/javaEE/apache-tomcat-10.1.44/lib/websocket-client-api.jar"
     ]
 }

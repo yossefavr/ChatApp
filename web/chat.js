@@ -87,3 +87,38 @@ el("messageForm").addEventListener("submit", event => {
 });
 
 setState("closed", "מנותק");
+
+function updateViewport() {
+
+    const viewport = window.visualViewport;
+
+    const height = viewport
+        ? viewport.height
+        : window.innerHeight;
+
+    const top = viewport
+        ? viewport.offsetTop
+        : 0;
+
+    document.documentElement.style.setProperty(
+        "--chat-height", height + "px"
+    );
+
+    document.documentElement.style.setProperty(
+        "--chat-top", top + "px"
+    );
+}
+
+window.addEventListener("resize", updateViewport);
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener(
+        "resize", updateViewport
+    );
+
+    window.visualViewport.addEventListener(
+        "scroll", updateViewport
+    );
+}
+
+updateViewport();
