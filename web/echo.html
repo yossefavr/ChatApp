@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>בדיקת Echo</title>
+</head>
+<body>
+  <h1>שרת Echo באמצעות WebSocket</h1>
+  <p id="status">מתחבר...</p>
+  <input id="message" maxlength="500" placeholder="הודעה">
+  <button id="send" disabled>שלח</button>
+  <ul id="log"></ul>
+
+  <script>
+    const url = new URL("echo", location.href);
+    url.protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const socket = new WebSocket(url);
+    const status = document.getElementById("status");
+    const send = document.getElementById("send");
+    const input = document.getElementById("message");
+
+    socket.onopen = () => {
+      status.textContent = "מחובר";
+      send.disabled = false;
+    };
+
+    socket.onmessage = event => {
+      const item = document.createElement("li");
+      item.textContent = event.data;
+      document.getElementById("log").append(item);
+    };
+
+    socket.onerror = () => {
+      status.textContent = "שגיאת תקשורת";
+    };
+
+    socket.onclose = event => {
+      status.textContent = "מנותק (" + event.code + ")";
+      send.disabled = true;
+    };
+
+    send.onclick = () => {
+      if (socket.readyState === WebSocket.OPEN &&
+          input.value.trim()) {
+        socket.send(input.value);
+        input.value = "";
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>צ'אט כיתתי</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>צ'אט כיתתי</h1>
+      <p id="status" role="status">מנותק</p>
+    </header>
+    <form id="connectForm">
+      <label for="name">שם תצוגה</label>
+      <input id="name" maxlength="24" required placeholder="למשל: יוסי">
+      <button id="connect" type="submit">התחבר</button>
+      <button id="disconnect" type="button" disabled>התנתק</button>
+    </form>
+    <section id="messages" aria-label="הודעות" role="log"
+             aria-live="polite"></section>
+    <form id="messageForm">
+      <label for="message">הודעה</label>
+      <input id="message" maxlength="500" required disabled
+             placeholder="כתבו הודעה...">
+      <button id="send" type="submit" disabled>שלח</button>
+    </form>
+  </main>
+  <script src="chat.js"></script>
+</body>
+</html>
